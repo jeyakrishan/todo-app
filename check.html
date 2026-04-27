@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse By Category - MCC Fabrics</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary:      #2C3E2D;
+            --accent:       #C8973A;
+            --green-light:  #C8E6A0;
+            --green-border: #8DC63F;
+            --green-bg:     #E8F5D0;
+            --dark:         #1A1A1A;
+            --gray-text:    #555;
+            --white:        #fff;
+            --font-heading: 'Playfair Display', serif;
+            --font-body:    'DM Sans', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-body); background: #fff; padding: 40px 0; }
+
+        /* ==============================
+           SECTION WRAPPER
+        ============================== */
+        .category-section { padding: 50px 0 60px; }
+
+        /* ==============================
+           HEADING
+        ============================== */
+        .section-heading-wrap {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        /* Decorative grid dots */
+        .dots-grid {
+            width: 52px;
+            height: 52px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .dots-grid span {
+            width: 8px;
+            height: 8px;
+            background: var(--green-border);
+            border-radius: 1px;
+            display: block;
+        }
+
+        .section-heading {
+            font-family: var(--font-heading);
+            font-style: italic;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        /* ==============================
+           CATEGORY CARD
+        ============================== */
+        .category-card {
+            display: block;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.25s;
+        }
+        .category-card:hover { transform: translateY(-4px); }
+
+        /* Outer light green background box */
+        .card-outer {
+            background: var(--green-bg);
+            border-radius: 14px;
+            padding: 14px 14px 0 14px;
+            position: relative;
+            margin-bottom: 0;
+        }
+
+        /* Inner image box with green border */
+        .card-inner {
+            border: 3px solid var(--green-border);
+            border-radius: 10px;
+            overflow: hidden;
+            background: #f0f0f0;
+            aspect-ratio: 3/4;
+            position: relative;
+        }
+
+        .card-inner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+            transition: transform 0.4s;
+        }
+        .category-card:hover .card-inner img {
+            transform: scale(1.04);
+        }
+
+        /* Placeholder when no image */
+        .card-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #d4edac, #b8dc82);
+        }
+
+        /* Category name below the card */
+        .card-name {
+            background: var(--green-bg);
+            text-align: center;
+            padding: 14px 10px 16px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--dark);
+            border-radius: 0 0 14px 14px;
+            letter-spacing: 0.2px;
+        }
+
+        /* ==============================
+           RESPONSIVE GRID
+        ============================== */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 991px) {
+            .category-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 767px) {
+            .category-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+            .section-heading { font-size: 1.6rem; }
+        }
+        @media (max-width: 480px) {
+            .category-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="category-section">
+    <div class="container">
+
+        <!-- Heading -->
+        <div class="section-heading-wrap">
+            <div class="dots-grid">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <h2 class="section-heading">Browse By Category</h2>
+        </div>
+
+        <!-- Category Grid -->
+        <div class="category-grid">
+
+            <!-- Card 1 -->
+            <a href="/shop/apparel-fabrics" class="category-card">
+                <div class="card-outer">
+                    <div class="card-inner">
+                        <!-- Replace src with real image -->
+                        <div class="card-placeholder">🧵</div>
+                        <!-- <img src="/images/categories/apparel.jpg" alt="Apparel Fabrics"> -->
+                    </div>
+                </div>
+                <div class="card-name">Apparel Fabrics</div>
+            </a>
+
+            <!-- Card 2 -->
+            <a href="/shop/designer-printed" class="category-card">
+                <div class="card-outer">
+                    <div class="card-inner">
+                        <div class="card-placeholder">🌸</div>
+                        <!-- <img src="/images/categories/designer.jpg" alt="Designer & Printed Fabrics"> -->
+                    </div>
+                </div>
+                <div class="card-name">Designer & Printed Fabrics</div>
+            </a>
+
+            <!-- Card 3 -->
+            <a href="/shop/home-craft" class="category-card">
+                <div class="card-outer">
+                    <div class="card-inner">
+                        <div class="card-placeholder">🏠</div>
+                        <!-- <img src="/images/categories/home-craft.jpg" alt="Home & Craft Fabrics"> -->
+                    </div>
+                </div>
+                <div class="card-name">Home & Craft Fabrics</div>
+            </a>
+
+            <!-- Card 4 -->
+            <a href="/shop/threads-needles" class="category-card">
+                <div class="card-outer">
+                    <div class="card-inner">
+                        <div class="card-placeholder">🪡</div>
+                        <!-- <img src="/images/categories/threads.jpg" alt="Threads & Needles"> -->
+                    </div>
+                </div>
+                <div class="card-name">Threads & Needles</div>
+            </a>
+
+            <!-- Card 5 -->
+            <a href="/shop/tools-accessories" class="category-card">
+                <div class="card-outer">
+                    <div class="card-inner">
+                        <div class="card-placeholder">✂️</div>
+                        <!-- <img src="/images/categories/tools.jpg" alt="Tools & Accessories"> -->
+                    </div>
+                </div>
+                <div class="card-name">Tools & Accessories</div>
+            </a>
+
+            <!-- Card 6 -->
+            <a href="/shop/fasteners-machines" class="category-card">
+                <div class="card-outer">
+                    <div class="card-inner">
+                        <div class="card-placeholder">⚙️</div>
+                        <!-- <img src="/images/categories/machines.jpg" alt="Fasteners & Machines"> -->
+                    </div>
+                </div>
+                <div class="card-name">Fasteners & Machines</div>
+            </a>
+
+        </div><!-- end grid -->
+
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
